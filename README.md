@@ -1,5 +1,7 @@
 # dompe
 
+[![DOI](https://zenodo.org/badge/1502486217.svg)](https://zenodo.org/badge/latestdoi/1502486217) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
 Clientes finos, **não oficiais**, dos diários oficiais municipais de Pernambuco, em Python
 e em R: o diário da AMUPE (`diariomunicipal.com.br/amupe`, 176 municípios e 16 consórcios)
 e os diários próprios do Recife, de Jaboatão dos Guararapes, de Camaragibe, de Caruaru, de

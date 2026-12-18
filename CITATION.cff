@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "dompe: clients for the municipal official gazettes of Pernambuco in R and Python"
+abstract: >-
+  Unofficial, thin clients in R and Python for the municipal official gazettes of
+  the State of Pernambuco, Brazil: the gazette of the municipalities' association
+  (AMUPE) and the own gazettes of Recife, Jaboatão dos Guararapes, Camaragibe,
+  Caruaru, Petrolina and Santa Cruz do Capibaribe. They list the acts an entity
+  published in a period, retrieve the text of an act, use the word search of the
+  site and list and read the editions of the own gazettes. Requests are paced and
+  a refusal by a site is never worked around. The data belong to the
+  municipalities and to AMUPE; the packages are not affiliated with them.
+type: software
+license: MIT
+repository-code: "https://github.com/StrategicProjects/dompe"
+keywords:
+  - Diário Oficial
+  - official gazette
+  - municipalities
+  - Pernambuco
+  - Brazil
+  - open government
+  - R
+  - Python
+authors:
+  - family-names: Leite
+    given-names: André
+    email: leite@castlab.org
+    orcid: "https://orcid.org/0000-0002-4718-9766"
+  - family-names: Wasiliew
+    given-names: Marcos
+    orcid: "https://orcid.org/0009-0004-4694-3159"
+  - family-names: Vasconcelos
+    given-names: Hugo
+    orcid: "https://orcid.org/0000-0001-6249-0920"
+  - family-names: Amorim
+    given-names: Carlos
+    orcid: "https://orcid.org/0000-0001-6315-8305"
+  - family-names: Bezerra
+    given-names: Diogo
+    orcid: "https://orcid.org/0000-0002-1216-8674"
+  - family-names: Nascimento Barreto
+    given-names: Júlia
+    orcid: "https://orcid.org/0009-0004-2851-7770"
+  - family-names: Nunes Braz de Oliveira
+    given-names: Hortênsia
+    orcid: "https://orcid.org/0009-0002-3638-7211"
