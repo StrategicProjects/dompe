@@ -1,0 +1,174 @@
+{
+  "versao": 1,
+  "ritmo_padrao_s": 1.5,
+  "esperas_429_s": [
+    120,
+    300,
+    600
+  ],
+  "fontes": {
+    "amupe": {
+      "nome": "Diário Oficial dos Municípios do Estado de Pernambuco (AMUPE)",
+      "site": "https://www.diariomunicipal.com.br/amupe",
+      "ritmo_s": 3.0,
+      "por_pagina": 25,
+      "teto_por_consulta": 2000,
+      "primeira_edicao": "2009-11-12",
+      "endpoints": {
+        "pesquisa": {
+          "caminho": "/pesquisar",
+          "params": [
+            "busca_avancada[texto]",
+            "busca_avancada[titulo]",
+            "busca_avancada[entidade]",
+            "busca_avancada[orgao]",
+            "busca_avancada[dataInicio]",
+            "busca_avancada[dataFim]",
+            "busca_avancada[ordenacao]",
+            "busca_avancada[pagina]"
+          ],
+          "datas": "AAAA-MM-DD",
+          "ordenacao": [
+            "recente",
+            "antiga",
+            "relevancia"
+          ],
+          "nota": "Sem entidade e sem texto volta vazio, sem erro. O contador mostra 2.001 quando passa do teto.",
+          "verificado": true
+        },
+        "materia": {
+          "caminho": "/materia/{codigo}",
+          "verificado": true
+        },
+        "pdf_da_edicao": {
+          "caminho": "/download/edicao/{codigo}",
+          "nota": "PDF da edicao estadual inteira em que a materia saiu.",
+          "verificado": true
+        }
+      },
+      "limite": "Em 2026-12-18 respondeu 429, sem Retry-After, depois de cerca de 280 consultas em 7 minutos; o tamanho da janela nao foi medido."
+    },
+    "recife": {
+      "nome": "Diário Oficial do Recife",
+      "site": "https://diariooficial.recife.pe.gov.br",
+      "api": "https://dome-backend.app.emprel.gov.br/api/publico",
+      "primeiro_ano": 2001,
+      "endpoints": {
+        "edicoes": {
+          "caminho": "/edicoes",
+          "params": [
+            "ano"
+          ],
+          "campos": [
+            "id",
+            "data",
+            "numero",
+            "formato"
+          ],
+          "verificado": true
+        },
+        "texto": {
+          "caminho": "/edicoes/{id}/texto",
+          "nota": "So para edicoes de formato TEXTO; nas de PDF responde 404.",
+          "verificado": true
+        },
+        "pdf": {
+          "caminho": "/edicoes/{id}/pdf",
+          "params": [
+            "v"
+          ],
+          "verificado": true
+        }
+      },
+      "nao_usar": "/busca exige reCAPTCHA (403 CAPTCHA_INVALIDO)."
+    },
+    "jaboatao": {
+      "nome": "Diário Oficial do Jaboatão dos Guararapes",
+      "site": "https://diariooficial.jaboatao.pe.gov.br",
+      "por_pagina": 12,
+      "endpoints": {
+        "lista": {
+          "caminho": "/",
+          "params": [
+            "page"
+          ],
+          "verificado": true
+        },
+        "edicao": {
+          "caminho": "/AAAA/MM/DD/{nome}",
+          "verificado": true
+        }
+      }
+    },
+    "camaragibe": {
+      "nome": "Diário Oficial Eletrônico de Camaragibe (e-DOM)",
+      "site": "https://diariooficial.camaragibe.pe.gov.br",
+      "primeiro_dia": "2020-12-17",
+      "endpoints": {
+        "pdf": {
+          "caminho": "/storage/edicao/edicao{AAAA-MM-DD}.pdf",
+          "nota": "404 em dia sem edicao.",
+          "verificado": true
+        }
+      }
+    },
+    "caruaru": {
+      "nome": "Diário Oficial do Município de Caruaru",
+      "site": "https://diariooficial.caruaru.pe.gov.br",
+      "primeiro_dia": "2011-12-07",
+      "endpoints": {
+        "lista": {
+          "caminho": "/",
+          "nota": "O acervo inteiro vem em JSON no atributo data-items de #diariosJSON. O campo usuario (nome e login de quem publicou) e descartado.",
+          "verificado": true
+        },
+        "pdf": {
+          "caminho": "/download/{arquivo.id}",
+          "nota": "A edicao 208 esta em tres arquivos .rar.",
+          "verificado": true
+        },
+        "pagina": {
+          "caminho": "/consultar?tipo=1&data={AAAA-MM-DD}",
+          "verificado": true
+        }
+      }
+    },
+    "petrolina": {
+      "nome": "Diário Oficial do Município de Petrolina (DOEM)",
+      "site": "https://doem.org.br/pe/petrolina",
+      "primeiro_mes": "2014-03",
+      "endpoints": {
+        "mes": {
+          "caminho": "/diarios/{ano}/{mes}",
+          "nota": "Mes sem zero a esquerda. Uma caixa box-diario por edicao.",
+          "verificado": true
+        },
+        "previa": {
+          "caminho": "/diarios/previsualizar/{id}",
+          "nota": "A pagina traz o endereco do PDF no parametro file=.",
+          "verificado": true
+        }
+      },
+      "nao_usar": {
+        "raiz_do_dominio": "https://doem.org.br/ cai em desafio (BunkerWeb); nao contornar."
+      }
+    },
+    "santa-cruz-do-capibaribe": {
+      "nome": "Diário Oficial de Santa Cruz do Capibaribe (por ato)",
+      "site": "https://santacruzdocapibaribe.pe.gov.br",
+      "por_pagina": 10,
+      "endpoints": {
+        "lista": {
+          "caminho": "/artigos/diariooficial/pagina/{n}",
+          "nota": "10 atos por pagina, do mais recente para o mais antigo; pagina alem do fim vem vazia (200). Meses em ingles e portugues misturados.",
+          "verificado": true
+        },
+        "ato": {
+          "caminho": "/artigos/diariooficial/id/{id}",
+          "nota": "Texto em div.description; anexos em a.btn-arquivo.",
+          "verificado": true
+        }
+      }
+    }
+  }
+}

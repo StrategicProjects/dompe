@@ -1,0 +1,57 @@
+[
+ {
+  "id": 3,
+  "ano": 2026,
+  "numero": 1,
+  "tipo": "ORDINARIA",
+  "data": "2026-01-06",
+  "nome": "DO Recife 001 Edição 06/01/2026",
+  "paginas": 46,
+  "versao": "3df9b216424f",
+  "formato": "PDF"
+ },
+ {
+  "id": 4,
+  "ano": 2026,
+  "numero": 2,
+  "tipo": "ORDINARIA",
+  "data": "2026-01-08",
+  "nome": "DO Recife 002 Edição 08/01/2026",
+  "paginas": 8,
+  "versao": "63e81fde1e31",
+  "formato": "PDF"
+ },
+ {
+  "id": 5,
+  "ano": 2026,
+  "numero": 3,
+  "tipo": "ORDINARIA",
+  "data": "2026-01-10",
+  "nome": "DO Recife 003 Edição 10/01/2026",
+  "paginas": 17,
+  "versao": "cb00fcd34f9e",
+  "formato": "PDF"
+ },
+ {
+  "id": 4032,
+  "ano": 2026,
+  "numero": 146,
+  "tipo": "ORDINARIA",
+  "data": "2026-12-15",
+  "nome": "DO Recife 146 Edição 15/12/2026",
+  "paginas": 17,
+  "versao": "b10973dda8b3",
+  "formato": "PDF"
+ },
+ {
+  "id": 4033,
+  "ano": 2026,
+  "numero": 147,
+  "tipo": "ORDINARIA",
+  "data": "2026-12-17",
+  "nome": "DO Recife 147 Edição 17/12/2026",
+  "paginas": 69,
+  "versao": "df6d88af36c2",
+  "formato": "PDF"
+ }
+]

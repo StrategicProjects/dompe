@@ -1,0 +1,170 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Diário oficial - Município de Caruaru - PE</title>
+
+    <meta name="description" content="Diário Oficial do Município de Caruaru" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" sizes="192x192" href="/assets/img/favicon.ico" />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            padding-top: 50px;
+            padding-bottom: 20px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="assets/css/bootstrap-datepicker.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    
+    
+    
+    
+    
+    
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-inverse navbar-fixed-top bgGreenstrong" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <span id="Topdate">18/12/2026 15:22</span>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse"></div>
+        </div>
+    </nav>
+
+    <div class="container-fluid bgGreen">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-2" style="margin-top:7px;">
+                    <a href="/"><img alt="Prefeitura de Caruaru" style="width:60%;" class="img-responsive"
+                            src="https://cdn.caruaru.pe.gov.br/diario/assets/img/logo_Bras%c3%a3o%20Caruaru%20-%20Colorido.png" /></a>
+                </div>
+                <div class="col-md-10">
+                    <h2 class="titColor titSize"><strong>Diário Oficial</strong> <br />da Prefeitura de Caruaru</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container bg-white paddingTop">
+        <div class="row">
+            <div class="col-md-3">
+                <h4 class="bgGreen txt-white rounded txt-center pad-3">Diario Oficial 2710</h4>
+                <span class="pull-right">17/12/2026</span>
+                <div onclick="abrirDiario(2836)" style="cursor:pointer;">
+                    <span><a>Ver diário oficial &raquo;</a></span>
+                    <a title="Diário do dia 17/12/2026">
+                        <img src="/thumb/0-1797560977.png" class="img-responsive" id="diario-center"
+                            alt="Previsualização diário do dia" />
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="bg-light rounded" id="box-publicacoes">
+                    <h4><strong>Busca Avançada</strong></h4>
+                    <p>Faça uma busca completa entre datas.</p>
+
+                    <form method="GET" id="form-busca-avancada">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label for="dataInicio">* Data Início:</label>
+                                <input type="text" value="" class="form-control datepicker"
+                                    name="dataInicio" id="dataInicio" placeholder="Data Inicial" required />
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="dataFim">* Data Final:</label>
+                                <input type="text" value="" class="form-control datepicker" name="dataFim"
+                                    id="dataFim" placeholder="Data Final" required />
+                            </div>
+                            <div class="col-sm-4">
+                                <label>&nbsp;</label>
+                                <button type="submit" class="form-control btn btn-primary">Buscar >></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <input type="hidden" id="diariosJSON" data-items='[{"id":2836,"dataEntrada":"2026-12-17","dataFim":"2026-12-17","thumb":"0-1797560977.png","resumo":".","status":1,"arquivo_id":2856,"usuario_id":0,"arquivo":{"id":2856,"date":"2026-12-17","name":"Diario Oficial 2710.pdf","status":1,"url":"/diario/Diario Oficial 2710.pdf","nome":"Diario Oficial 2710"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"17/12/2026"},{"id":2835,"dataEntrada":"2026-12-16","dataFim":"2026-12-16","thumb":"0-1797464502.png","resumo":".","status":1,"arquivo_id":2855,"usuario_id":0,"arquivo":{"id":2855,"date":"2026-12-16","name":"Diario Oficial 2709.pdf","status":1,"url":"/diario/Diario Oficial 2709.pdf","nome":"Diario Oficial 2709"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"16/12/2026"},{"id":2834,"dataEntrada":"2026-12-15","dataFim":"2026-12-15","thumb":"0-1797374112.png","resumo":".","status":1,"arquivo_id":2854,"usuario_id":0,"arquivo":{"id":2854,"date":"2026-12-15","name":"Diario Oficial 2708.pdf","status":1,"url":"/diario/Diario Oficial 2708.pdf","nome":"Diario Oficial 2708"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"15/12/2026"},{"id":665,"dataEntrada":"2015-11-25","dataFim":"2015-12-01","thumb":"","resumo":"...","status":1,"arquivo_id":670,"usuario_id":0,"arquivo":{"id":670,"date":"2015-11-25","name":"diario_oficial_208.part1.rar","status":1,"url":"/diario/diario_oficial_208.part1.rar","nome":"diario_oficial_208.part1"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"25/11/2015"},{"id":664,"dataEntrada":"2015-11-25","dataFim":"2015-12-01","thumb":"","resumo":"...","status":1,"arquivo_id":669,"usuario_id":0,"arquivo":{"id":669,"date":"2015-11-25","name":"diario_oficial_208.part2.rar","status":1,"url":"/diario/diario_oficial_208.part2.rar","nome":"diario_oficial_208.part2"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"25/11/2015"},{"id":663,"dataEntrada":"2015-11-25","dataFim":"2015-12-01","thumb":"","resumo":"...","status":1,"arquivo_id":668,"usuario_id":0,"arquivo":{"id":668,"date":"2015-11-25","name":"diario_oficial_208.part3.rar","status":1,"url":"/diario/diario_oficial_208.part3.rar","nome":"diario_oficial_208.part3"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"25/11/2015"},{"id":867,"dataEntrada":"2011-12-14","dataFim":"2011-12-21","thumb":"","resumo":"...","status":1,"arquivo_id":872,"usuario_id":0,"arquivo":{"id":872,"date":"2011-12-14","name":"diario_oficial_002.pdf","status":1,"url":"/diario/diario_oficial_002.pdf","nome":"diario_oficial_002"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"14/12/2011"},{"id":868,"dataEntrada":"2011-12-07","dataFim":"2011-12-14","thumb":"","resumo":"...","status":1,"arquivo_id":873,"usuario_id":0,"arquivo":{"id":873,"date":"2011-12-07","name":"diario_oficial_001.pdf","status":1,"url":"/diario/diario_oficial_001.pdf","nome":"diario_oficial_001"},"usuario":{"id":0,"nome":"SERVIDOR","login":"servidor","admin":0,"status":1},"data":"07/12/2011"}]' />
+                <div class="bg-light rounded" id="box-diarios">
+                    <h4><strong>Diário Oficial do Município</strong></h4><br />
+                    <div id="box-diarios-conteudo"></div>
+                    <div id="box-diarios-paginacao" align="center"></div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="panel marginBot2 pad-lock">
+                    <img src="assets/img/locker2.png" class="left" alt="locker" />
+                    <a href="/admin"><strong>Clique aqui para acessar a área restrita </strong> para usuários do Diário
+                        Oficial Eletrônico.</a>
+                </div>
+
+                <div id="edicoes-calendar">
+                    <h4 class="bgGreen txt-white rounded txt-center pad-3">Edições Anteriores</h4>
+                    <p>Clique na data específica para ver a publicação do dia.</p>
+
+                    <div class="boxCenter" style="width:214px;">
+                        <div id="sandbox-container">
+                            <div id="calendarAnteriores" class="datepicker-diario"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr />
+
+        <footer>
+            <center>
+                <p>SEPLAG-SETI © Secretaria de Tecnologia da Informação</p>
+                <p>2026 &copy; Prefeitura de Caruaru - Diário Oficial do Município</p>
+            </center>
+        </footer>
+    </div>
+</body>
+
+</html>
+
+<div class="modal fade" id="modal-diario">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header pmc-secondary-nohover">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 id="modal-foto-title" class="modal-title">Visualizar <span id="span-diario-nome"></span></h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <p><b>Data Publicação:</b> <span id="span-diario-data"></span></p>
+                    </div>
+                    <div id="container-diario-download" style="margin-bottom:3px;" class="col-md-3"></div>
+                </div>
+
+                <p id="container-diario-resumo"><b>Resumo:</b> <span id="span-diario-resumo"></span></p>
+                <hr />
+                <div id="container-diario-pdf">
+                    <object id="iframe-diario" data="" width="100%" height="500">
+                        <font color="red"><b>ATENÇÃO:</b></font> Seu navegador não suporta previsualização de PDF, para
+                        ler o Diário Oficial clique no botão "Baixar Diário"
+                    </object>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

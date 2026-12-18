@@ -1,0 +1,49 @@
+[project.urls]
+Homepage = "https://github.com/StrategicProjects/dompe"
+Issues = "https://github.com/StrategicProjects/dompe/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dompe"
+version = "0.1.0.dev0"
+description = "Unofficial client for the municipal official gazettes of Pernambuco, Brazil"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "André Leite", email = "leite@castlab.org" },
+  { name = "Marcos Wasiliew", email = "marcos.wasiliew@gmail.com" },
+  { name = "Hugo Vasconcelos", email = "hugo.vasconcelos@ufpe.br" },
+  { name = "Carlos Amorim", email = "carlos.agaf@ufpe.br" },
+  { name = "Diogo Bezerra", email = "diogo.bezerra@ufpe.br" },
+  { name = "Júlia Nascimento Barreto", email = "juliabarreto@gd.seplag.pe.gov.br" },
+  { name = "Hortênsia Nunes Braz de Oliveira", email = "hortensia.nunes@condepefidem.pe.gov.br" },
+]
+maintainers = [{ name = "André Leite", email = "leite@castlab.org" }]
+keywords = ["official gazette", "diário oficial", "municípios", "pernambuco", "brazil", "amupe", "open government"]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dompe"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

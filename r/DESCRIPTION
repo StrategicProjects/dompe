@@ -1,0 +1,52 @@
+Package: dompe
+Title: Client for the Municipal Official Gazettes of Pernambuco
+Version: 0.0.0.9000
+Authors@R: c(
+    person("André", "Leite", email = "leite@castlab.org", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-4718-9766")),
+    person("Marcos", "Wasiliew", email = "marcos.wasiliew@gmail.com", role = "aut",
+           comment = c(ORCID = "0009-0004-4694-3159")),
+    person("Hugo", "Vasconcelos", email = "hugo.vasconcelos@ufpe.br", role = "aut",
+           comment = c(ORCID = "0000-0001-6249-0920")),
+    person("Carlos", "Amorim", email = "carlos.agaf@ufpe.br", role = "aut",
+           comment = c(ORCID = "0000-0001-6315-8305")),
+    person("Diogo", "Bezerra", email = "diogo.bezerra@ufpe.br", role = "aut",
+           comment = c(ORCID = "0000-0002-1216-8674")),
+    person("Júlia", "Nascimento Barreto",
+           email = "juliabarreto@gd.seplag.pe.gov.br", role = "aut",
+           comment = c(ORCID = "0009-0004-2851-7770")),
+    person("Hortênsia", "Nunes Braz de Oliveira",
+           email = "hortensia.nunes@condepefidem.pe.gov.br", role = "aut",
+           comment = c(ORCID = "0009-0002-3638-7211"))
+  )
+Description: Unofficial, thin client for the municipal official gazettes of
+    the State of Pernambuco, Brazil: the gazette of the municipalities'
+    association 'AMUPE' <https://www.diariomunicipal.com.br/amupe/> and the
+    own gazettes of Recife, 'Jaboatao dos Guararapes', Camaragibe, Caruaru,
+    Petrolina and 'Santa Cruz do Capibaribe'. Lists
+    the acts an entity published in a period, retrieves the text of an act,
+    uses the word search of the site and lists and reads the editions of the
+    own gazettes. Requests are paced and a refusal by a site is never worked
+    around. The data belong to the municipalities and to 'AMUPE'; this
+    package is not affiliated with them. Every function has a Portuguese
+    alias.
+License: MIT + file LICENSE
+URL: https://github.com/StrategicProjects/dompe
+BugReports: https://github.com/StrategicProjects/dompe/issues
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 4.1)
+Imports:
+    cli (>= 3.6.0),
+    httr2 (>= 1.1.0),
+    jsonlite,
+    tibble,
+    utils,
+    xml2
+Suggests:
+    pdftools,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0
