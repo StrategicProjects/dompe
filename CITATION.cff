@@ -11,6 +11,8 @@ abstract: >-
   a refusal by a site is never worked around. The data belong to the
   municipalities and to AMUPE; the packages are not affiliated with them.
 type: software
+version: 0.1.0
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/StrategicProjects/dompe"
 keywords:

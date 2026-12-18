@@ -45,7 +45,7 @@ as_date <- function(x) {
 }
 
 user_agent <- function() {
-  getOption("dompe.user_agent", "dompe-r/0.0.0.9000 (unofficial client; reads municipal official gazettes)")
+  getOption("dompe.user_agent", "dompe-r/0.1.0 (unofficial client; reads municipal official gazettes)")
 }
 
 # ---- requests ---------------------------------------------------------------

@@ -9,7 +9,7 @@ from .http import (Blocked, DompeError, MissingTool, NotFound, RateLimited, Unex
 from .models import Edition, Item, ItemText, Part
 from .text import html_to_text, pdf_pages
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 catalogo = catalog
 achar_entidade = find_entity

@@ -8,7 +8,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dompe"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Unofficial client for the municipal official gazettes of Pernambuco, Brazil"
 readme = "README.md"
 requires-python = ">=3.10"
