@@ -14,6 +14,14 @@ type: software
 version: 0.1.0
 date-released: "2026-12-18"
 license: MIT
+doi: "10.5281/zenodo.25396729"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25396729"
+    description: The concept DOI, which always resolves to the latest version.
+  - type: doi
+    value: "10.5281/zenodo.25396730"
+    description: The DOI of the release v0.1.0.
 repository-code: "https://github.com/StrategicProjects/dompe"
 keywords:
   - Diário Oficial
