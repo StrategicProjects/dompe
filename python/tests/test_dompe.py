@@ -319,6 +319,19 @@ def test_403_is_not_retried_5xx_is_and_429_waits():
         fake_client(lambda u, m: (404, "")).item("AA")
 
 
+def test_addresses_taken_from_a_page_stay_on_the_site_and_only_http_is_requested():
+    c = fake_client(lambda u, m: (200, b"%PDF"))
+    for bad in ("file:///etc/passwd", "ftp://x/y.pdf", "/etc/passwd", "javascript:alert(1)"):
+        with pytest.raises(dompe.DompeError):
+            c.pdf(bad)
+    assert c.calls == []
+    with pytest.raises(dompe.UnexpectedFormat):
+        own.petrolina_pdf_url('<object data="https://doem.org.br/pdf.js/web/viewer.html?file=http%3A%2F%2F169.254.169.254%2Fx.pdf">')
+    act = ('<div class="description">x</div><a href="http://127.0.0.1/a.pdf" class="btn btn-arquivo">a</a>'
+           '<a href="/public/files/b.pdf" class="btn btn-arquivo">b</a>')
+    assert own.scc_act(act)[1] == ["https://santacruzdocapibaribe.pe.gov.br/public/files/b.pdf"]
+
+
 def test_amupe_is_never_asked_faster_than_every_3_s():
     assert dompe.Client(interval=1.5).http.intervals[amupe.HOST] == 3.0
     clock = [0.0]

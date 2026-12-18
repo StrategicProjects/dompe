@@ -92,7 +92,10 @@ class Http:
     def get(self, url: str, params=None, method: str = "GET") -> Response:
         if params:
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
-        host = urllib.parse.urlsplit(url).netloc
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.netloc:
+            raise DompeError(f"{url}: only http and https addresses are requested")
+        host = parts.netloc
         headers = {"User-Agent": self.user_agent}
         waits = list(self.waits_429)
         last: Exception | None = None

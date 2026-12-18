@@ -74,6 +74,9 @@ wait_after <- function(resp) {
 }
 
 dom_get <- function(url, query = list(), method = "GET") {
+  if (length(url) != 1 || !grepl("^https?://[^/]", url)) {
+    abort_dompe("dompe_argument", paste0(url, ": only http and https addresses are requested"))
+  }
   host <- sub("^https?://([^/]+).*$", "\\1", url)
   req <- httr2::request(url)
   if (length(query)) req <- httr2::req_url_query(req, !!!query)
@@ -673,7 +676,12 @@ petrolina_pdf_url <- function(page) {
   if (length(found) == 0) {
     abort_dompe("dompe_format", "petrolina: preview page without the address of the PDF")
   }
-  utils::URLdecode(sub("^.*file=", "", found))
+  url <- utils::URLdecode(sub("^.*file=", "", found))
+  # the address comes from the page: only the site's own files are accepted
+  if (!startsWith(url, sub("/pe/petrolina$", "/", petrolina_site()))) {
+    abort_dompe("dompe_format", paste0("petrolina: the PDF is at an unexpected address: ", url))
+  }
+  url
 }
 
 # "17 de December de 2026" or "20 de Marco de 2020": the site mixes the two languages.
@@ -720,6 +728,7 @@ scc_act <- function(page) {
   }
   files <- xml2::xml_attr(xml2::xml_find_all(doc, "//a[contains(@class,'btn-arquivo')][@href]"), "href")
   files <- ifelse(grepl("^https?://", files), files, paste0(scc_site(), files))
+  files <- files[startsWith(files, paste0(scc_site(), "/"))]  # only the site's own files
   list(
     text = tibble::tibble(
       parte = first_text(doc, "//p[contains(@class,'subtitle')]"),

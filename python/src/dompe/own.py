@@ -218,7 +218,11 @@ def petrolina_pdf_url(page: str) -> str:
     m = _RE_PETROLINA_PDF.search(page)
     if not m:
         raise UnexpectedFormat("petrolina: preview page without the address of the PDF")
-    return urllib.parse.unquote(html.unescape(m.group(1)))
+    url = urllib.parse.unquote(html.unescape(m.group(1)))
+    # the address comes from the page: only the site's own files are accepted
+    if not url.startswith(PETROLINA_SITE.rsplit("/", 2)[0] + "/"):
+        raise UnexpectedFormat(f"petrolina: the PDF is at an unexpected address: {url}")
+    return url
 
 
 # ---------- Santa Cruz do Capibaribe (no editions: one page per act, listed 10 at a time)
@@ -270,4 +274,5 @@ def scc_act(page: str) -> tuple[Part, list[str]]:
         raise UnexpectedFormat("santa cruz do capibaribe: act page without the text block")
     title = re.search(r'<p [^>]*class="subtitle"[^>]*>(.*?)</p>', page, re.S)
     files = [urllib.parse.urljoin(SCC_SITE, html.unescape(f)) for f in _RE_SCC_FILE.findall(page)]
+    files = [f for f in files if f.startswith(SCC_SITE + "/")]  # only the site's own files
     return Part(_plain(title.group(1)) if title else "", html_to_text(_div_body(page, m.end()))), files

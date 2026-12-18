@@ -285,6 +285,20 @@ test_that("a refusal is an error of its own and is not worked around", {
   expect_error(dom_item("AA"), class = "dompe_rate_limited")
 })
 
+test_that("addresses taken from a page stay on the site and only http is requested", {
+  calls <- local_site(function(url, method) list(200, "%PDF"))
+  file <- withr::local_tempfile(fileext = ".pdf")
+  for (bad in c("file:///etc/passwd", "ftp://x/y.pdf", "/etc/passwd")) {
+    expect_error(dom_download_pdf(bad, file), class = "dompe_argument")
+  }
+  expect_length(calls$log, 0)
+  page <- '<object data="https://doem.org.br/pdf.js/web/viewer.html?file=http%3A%2F%2F169.254.169.254%2Fx.pdf">'
+  expect_error(petrolina_pdf_url(page), class = "dompe_format")
+  act <- paste0('<div class="description">x</div><a href="http://127.0.0.1/a.pdf" class="btn btn-arquivo">a</a>',
+                '<a href="/public/files/b.pdf" class="btn btn-arquivo">b</a>')
+  expect_equal(scc_act(act)$files, "https://santacruzdocapibaribe.pe.gov.br/public/files/b.pdf")
+})
+
 test_that("retry policy and rhythm", {
   resp <- function(status, headers = list()) httr2::response(status_code = status, headers = headers)
   expect_true(is_transient(resp(429)))
